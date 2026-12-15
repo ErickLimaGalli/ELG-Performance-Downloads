@@ -150,3 +150,24 @@ main{min-height:calc(100vh - 66px - 140px)}
 .rev p{color:var(--mut);margin:4px 0}.rev a{color:var(--acc);word-break:break-all}
 @media(max-width:560px){.mine .row{grid-template-columns:60px 1fr}.mine .row .st,.mine .row .del{grid-column:2}}
 .authbox .btn:not(.primary){background:var(--surf2);color:var(--ink)}
+/* livery search + detail */
+.search{position:relative;margin:8px 0 14px;max-width:640px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+.search input{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:16px Barlow,system-ui;padding:10px 14px 10px 44px}
+.search input:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.lv-title{font-weight:700;text-decoration:none;color:var(--ink)}.lv-title:hover{color:var(--acc)}
+.lv-img{display:block;overflow:hidden}.lv-img img{transition:transform .25s}.lv-img:hover img{transform:scale(1.03)}
+.crumbs{color:var(--mut);font-size:14px;margin:0 0 16px}.crumbs a{color:var(--mut)}
+.lvd-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.gal-main img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.gal-th{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.gal-th button{padding:0;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;opacity:.7}
+.gal-th button.on,.gal-th button:hover{border-color:var(--acc);opacity:1}
+.gal-th img{display:block;width:110px;height:62px;object-fit:cover;border-radius:6px}
+.lvd-side{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px}
+.lvd-side h1{font-size:32px;line-height:1.1;margin:0}
+.lvd-side dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.lvd-side dt{color:var(--mut)}.lvd-side dd{margin:0;font-weight:600}
+.btn.big{text-align:center;font-size:22px;padding:14px}
+.lvd-side .ext{color:var(--mut);font-size:13px;margin:-6px 0 0}.report{color:var(--mut);font-size:13px}
+.lvd-desc{padding:32px 0 0}.lvd-desc p{color:#c3cbd5;white-space:normal}
+@media(max-width:820px){.lvd-grid{grid-template-columns:1fr}}
