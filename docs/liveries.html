@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -18,7 +18,7 @@
     <nav class="menu" aria-label="Main">
       <a href="index.html" data-en="Home" data-pt="Início">Home</a>
       <a href="apps.html" data-en="Apps" data-pt="Apps">Apps</a>
-      <a href="liveries.html" class="on" aria-current="page" data-en="Liveries" data-pt="Liveries">Liveries</a>
+      <div class="dd"><a href="liveries.html" class="on" aria-current="page" data-en="Liveries" data-pt="Liveries" aria-haspopup="true">Liveries<span class="car">▾</span></a><div class="dd-menu"><a href="liveries.html#msfs">MSFS</a><a href="liveries.html#fs2024">FS2024</a><a href="liveries.html#xplane11">XPLANE 11</a><a href="liveries.html#xplane12">XPLANE 12</a><a href="liveries.html#fsx">FSX</a><a href="liveries.html#p3d">P3D</a></div></div>
       <a href="download.html" data-en="Download" data-pt="Download">Download</a>
       <a href="pricing.html" data-en="Pricing" data-pt="Planos">Pricing</a>
       <a href="support.html" data-en="Support" data-pt="Suporte">Support</a>
@@ -33,17 +33,14 @@
 <section id="liveries" class="wrap">
   <h2>Liveries</h2>
   <p class="sub" data-en="Paint schemes by ELG Studios for your simulator aircraft." data-pt="Pinturas da ELG Studios para as aeronaves do seu simulador.">Paint schemes by ELG Studios for your simulator aircraft.</p>
-  <div class="empty-state">
-    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/></svg>
-    <h3 data-en="Coming soon" data-pt="Em breve">Coming soon</h3>
-    <p data-en="The first ELG Studios liveries will be listed here, with screenshots and download links." data-pt="As primeiras liveries da ELG Studios vão aparecer aqui, com imagens e links para baixar.">The first ELG Studios liveries will be listed here, with screenshots and download links.</p>
-  </div>
+  <div class="chips"><a href="#msfs">MSFS</a><a href="#fs2024">FS2024</a><a href="#xplane11">XPLANE 11</a><a href="#xplane12">XPLANE 12</a><a href="#fsx">FSX</a><a href="#p3d">P3D</a></div>
+  <div class="grid sims"><div class="sim" id="msfs"><h3>MSFS</h3><p data-en="No liveries yet. Coming soon." data-pt="Nenhuma livery ainda. Em breve.">No liveries yet. Coming soon.</p></div><div class="sim" id="fs2024"><h3>FS2024</h3><p data-en="No liveries yet. Coming soon." data-pt="Nenhuma livery ainda. Em breve.">No liveries yet. Coming soon.</p></div><div class="sim" id="xplane11"><h3>XPLANE 11</h3><p data-en="No liveries yet. Coming soon." data-pt="Nenhuma livery ainda. Em breve.">No liveries yet. Coming soon.</p></div><div class="sim" id="xplane12"><h3>XPLANE 12</h3><p data-en="No liveries yet. Coming soon." data-pt="Nenhuma livery ainda. Em breve.">No liveries yet. Coming soon.</p></div><div class="sim" id="fsx"><h3>FSX</h3><p data-en="No liveries yet. Coming soon." data-pt="Nenhuma livery ainda. Em breve.">No liveries yet. Coming soon.</p></div><div class="sim" id="p3d"><h3>P3D</h3><p data-en="No liveries yet. Coming soon." data-pt="Nenhuma livery ainda. Em breve.">No liveries yet. Coming soon.</p></div></div>
 </section>
 </main>
 
 <footer class="wrap foot">
   <p>© 2026 ELG Studios · <a href="privacy.html" data-en="Privacy" data-pt="Privacidade">Privacy</a> · <a href="terms.html" data-en="Terms" data-pt="Termos">Terms</a></p>
-  <p class="small" data-en="Not affiliated with Microsoft, Asobo Studio or SimBrief." data-pt="Sem vínculo com Microsoft, Asobo Studio ou SimBrief.">Not affiliated with Microsoft, Asobo Studio or SimBrief.</p>
+  <p class="small" data-en="Not affiliated with Microsoft, Asobo Studio, Laminar Research, Lockheed Martin or SimBrief." data-pt="Sem vínculo com Microsoft, Asobo Studio, Laminar Research, Lockheed Martin ou SimBrief.">Not affiliated with Microsoft, Asobo Studio, Laminar Research, Lockheed Martin or SimBrief.</p>
 </footer>
 <script src="lang.js"></script>
 </body>
