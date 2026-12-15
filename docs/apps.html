@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -17,7 +17,7 @@
     <a class="brand" href="index.html"><img src="img/logo-mark.png" alt=""><span>ELG Studios</span></a>
     <nav class="menu" aria-label="Main">
       <a href="index.html" data-en="Home" data-pt="Início">Home</a>
-      <a href="apps.html" class="on" aria-current="page" data-en="Apps" data-pt="Apps">Apps</a>
+      <div class="dd"><a href="apps.html" class="on" aria-current="page" data-en="Apps" data-pt="Apps" aria-haspopup="true">Apps<span class="car">▾</span></a><div class="dd-menu"><a href="apps.html#elg-performance">ELG Performance</a></div></div>
       <div class="dd"><a href="liveries.html" data-en="Liveries" data-pt="Liveries" aria-haspopup="true">Liveries<span class="car">▾</span></a><div class="dd-menu"><a href="liveries.html#msfs">MSFS</a><a href="liveries.html#fs2024">FS2024</a><a href="liveries.html#xplane11">XPLANE 11</a><a href="liveries.html#xplane12">XPLANE 12</a><a href="liveries.html#fsx">FSX</a><a href="liveries.html#p3d">P3D</a></div></div>
       <a href="download.html" data-en="Download" data-pt="Download">Download</a>
       <a href="pricing.html" data-en="Pricing" data-pt="Planos">Pricing</a>
@@ -32,29 +32,9 @@
 <main>
 <section id="apps" class="wrap">
   <h2 data-en="Apps" data-pt="Apps">Apps</h2>
-  <p class="sub" data-en="Everything ELG Studios has released so far." data-pt="Tudo o que a ELG Studios já lançou.">Everything ELG Studios has released so far.</p>
-  <div class="grid apps">
-    <article class="app">
-      <img class="app-icon" src="img/elg-performance-icon.png" alt="ELG Performance icon">
-      <div class="app-body">
-        <div class="app-head"><h3>ELG Performance</h3><span class="tag live" data-en="Flight simulation" data-pt="Simulação de voo">Flight simulation</span></div>
-        <p data-en="Takeoff and landing performance on a top-down view of the real airport: runways, taxiways, exits and intersections. Live METAR and SimBrief import. Works with any flight simulator." data-pt="Performance de decolagem e pouso numa vista de cima do aeroporto real: pistas, taxiways, saídas e interseções. METAR ao vivo e importação do SimBrief. Funciona com qualquer simulador de voo.">Takeoff and landing performance on a top-down view of the real airport: runways, taxiways, exits and intersections. Live METAR and SimBrief import. Works with any flight simulator.</p>
-        <p class="meta">Windows · macOS · <span data-en="from R$ 10/month" data-pt="a partir de R$ 10/mês">from R$ 10/month</span></p>
-        <div class="cta tight">
-          <a class="btn sm primary" href="https://github.com/ErickLimaGalli/ELG-Performance-Downloads/releases/latest" data-en="Download" data-pt="Baixar">Download</a>
-          <a class="btn sm" href="#elg-performance" data-en="See details" data-pt="Ver detalhes">See details</a>
-          <a class="btn sm" href="pricing.html" data-en="Plans" data-pt="Planos">Plans</a>
-        </div>
-      </div>
-    </article>
-    <article class="app ghost">
-      <div class="app-icon empty">+</div>
-      <div class="app-body"><h3 data-en="More apps on the way" data-pt="Mais apps a caminho">More apps on the way</h3><p data-en="Weather and everyday tools are in the works. New apps will show up here." data-pt="Ferramentas de meteorologia e de uso geral estão em produção. Os novos apps vão aparecer aqui.">Weather and everyday tools are in the works. New apps will show up here.</p></div>
-    </article>
-  </div>
-
-  <div id="elg-performance" class="detail">
+  <div id="elg-performance" class="detail first">
     <div class="detail-head"><img src="img/elg-performance-icon.png" alt=""><h2>ELG Performance</h2></div>
+    <div class="cta tight"><a class="btn sm primary" href="https://github.com/ErickLimaGalli/ELG-Performance-Downloads/releases/latest" data-en="Download" data-pt="Baixar">Download</a><a class="btn sm" href="pricing.html" data-en="Plans" data-pt="Planos">Plans</a></div>
     <img class="shot" src="img/elg-performance-pouso.jpg" alt="ELG Performance landing view at São Paulo Congonhas">
     <div class="grid feats">
     <div><h3 data-en="Airport top view" data-pt="Vista de cima do aeroporto">Airport top view</h3><p data-en="See where you touch down, where you stop and which exit you'll make, drawn on the real runway and taxiway layout." data-pt="Veja onde você toca, onde para e qual saída vai pegar, desenhados no traçado real de pistas e taxiways.">See where you touch down, where you stop and which exit you'll make, drawn on the real runway and taxiway layout.</p></div>
