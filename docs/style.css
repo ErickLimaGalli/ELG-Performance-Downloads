@@ -7,7 +7,7 @@ a{color:inherit}a:hover{color:var(--acc)}
 .top{position:sticky;top:0;background:rgba(12,15,19,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
 .bar{display:flex;align-items:center;gap:24px;height:66px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none;flex:none}
-.brand img{width:34px;height:34px;border-radius:8px}
+.brand img{height:34px;width:auto}
 .menu{display:flex;align-items:center;gap:4px;margin:0 auto}
 .menu a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mut);padding:8px 14px;border-radius:8px;white-space:nowrap}
 .menu a:hover{color:var(--ink);background:var(--surf2)}
@@ -46,4 +46,3 @@ h2{font-size:44px;margin:0 0 16px}h3{font-size:24px;margin:0 0 6px}
 }
 section.wrap{padding-top:56px;padding-bottom:56px}
 .plan .price{color:var(--ink)}
-.brand img{box-shadow:0 0 0 1px var(--line)}
