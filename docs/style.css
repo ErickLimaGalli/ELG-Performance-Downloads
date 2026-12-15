@@ -46,3 +46,4 @@ h2{font-size:44px;margin:0 0 16px}h3{font-size:24px;margin:0 0 6px}
 }
 section.wrap{padding-top:56px;padding-bottom:56px}
 .plan .price{color:var(--ink)}
+.brand img{box-shadow:0 0 0 1px var(--line)}
