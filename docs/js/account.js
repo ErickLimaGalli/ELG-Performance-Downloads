@@ -11,7 +11,7 @@ let email='',last=null,user=null;
 const $=id=>document.getElementById(id),val=id=>($(id)||{}).value||'';
 function view(fn){last=fn;box.innerHTML=fn();
   box.querySelectorAll('input[type=password]').forEach(pw=>{const l=document.createElement('label');l.className='show';l.innerHTML='<input type="checkbox"> '+esc(T('Show password','Mostrar senha'));pw.closest('label').after(l);l.querySelector('input').onchange=e=>{pw.type=e.target.checked?'text':'password'}});
-  const f=box.querySelector('input:not([type=checkbox])');if(f)f.focus();wire()}
+  const f=box.querySelector('input:not([type=checkbox])');if(f)f.focus()}
 let wire=()=>{};
 const msg=(t,good)=>{const m=$('am');if(m){m.textContent=t;m.classList.toggle('good',!!good)}};
 const busy=on=>box.querySelectorAll('button').forEach(b=>b.disabled=on);
@@ -38,7 +38,7 @@ function signup(){view(()=>head(T('Create account','Criar conta'),esc(T("We'll e
   <label>${esc(T('Password (at least 8 characters)','Senha (mínimo 8 caracteres)'))}<input id="ap" type="password" autocomplete="new-password" minlength="8"></label>
   <button class="btn primary" id="ab">${esc(T('Create account','Criar conta'))}</button>
   <div class="links"><a href="#" id="aback">${esc(T('I already have an account','Já tenho conta'))}</a></div>`+foot);
-  wire=()=>{$('ab').onclick=doSignup;$('aback').onclick=e=>{e.preventDefault();login()}};wire()}
+  wire=()=>{$('ab').onclick=doSignup;$('ap').onkeydown=e=>{if(e.key==='Enter')doSignup()};$('aback').onclick=e=>{e.preventDefault();login()}};wire()}
 function code(type){view(()=>head(T('Check your email','Confira seu e-mail'),T('Enter the code we sent to ','Digite o código que enviamos para ')+'<b>'+esc(email)+'</b>. '+esc(T('If it does not arrive within a minute, check your spam folder.','Se não chegar em 1 minuto, veja a pasta de spam.')))+`
   <label>${esc(T('Code','Código'))}<input id="ac" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
   ${type==='recovery'?`<label>${esc(T('New password (at least 8 characters)','Nova senha (mínimo 8 caracteres)'))}<input id="ap" type="password" autocomplete="new-password" minlength="8"></label>`:''}
@@ -106,6 +106,6 @@ async function doVerify(type){const token=val('ac').trim();if(!token)return msg(
   if(type==='recovery'){const p=val('ap');if(p.length<8){busy(false);return msg(T('Password must be at least 8 characters.','A senha precisa ter pelo menos 8 caracteres.'))}const u=await sb.auth.updateUser({password:p});if(u.error){busy(false);return msg(err(u.error))}}
   busy(false);route()}
 async function route(){const {data:{session}}=await sb.auth.getSession();if(!session){setAcc(false);return login()}user=session.user;email=user.email||email;setAcc(true);await loadMine();profile()}
-document.addEventListener('elg:lang',()=>{if(last){const v=last;view(v);}});
+document.addEventListener('elg:lang',()=>{if(last){view(last);wire()}});
 box.innerHTML='<p class="sub">…</p>';route();
 })();
