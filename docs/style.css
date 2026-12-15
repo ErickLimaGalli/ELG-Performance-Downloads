@@ -80,3 +80,11 @@ section.wrap{padding-top:56px;padding-bottom:56px}
 .detail-head{display:flex;align-items:center;gap:14px}.detail-head img{width:44px;height:44px;border-radius:11px}.detail-head h2{margin:0}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}.hero-art img{max-width:260px}.areas{grid-template-columns:1fr}.apps{grid-template-columns:1fr}}
 @media(max-width:480px){.app{flex-direction:column}}
+/* multi-page */
+main section.wrap:first-child{border-top:0}
+body.home .hero{min-height:calc(100vh - 66px - 140px);display:flex;align-items:center}
+body.home .hero>.wrap{width:100%}
+.empty-state{border:1.5px dashed var(--line);border-radius:16px;padding:56px 24px;text-align:center;margin-top:16px}
+.empty-state svg{width:44px;height:44px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linejoin:round;margin-bottom:12px}
+.empty-state p{color:var(--mut);max-width:520px;margin:8px auto 0}
+main{min-height:calc(100vh - 66px - 140px)}
