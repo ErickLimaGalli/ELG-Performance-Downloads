@@ -14,17 +14,22 @@
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#"><img src="img/icon.png" alt=""><span>ELG Studios</span></a>
-    <nav>
+    <a class="brand" href="#home"><img src="img/icon.png" alt=""><span>ELG Studios</span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#home" data-en="Home" data-pt="Início">Home</a>
       <a href="#apps" data-en="Apps" data-pt="Apps">Apps</a>
-      <a href="#pricing" data-en="Pricing" data-pt="Preços">Pricing</a>
+      <a href="#download" data-en="Download" data-pt="Download">Download</a>
+      <a href="#pricing" data-en="Pricing" data-pt="Planos">Pricing</a>
       <a href="#support" data-en="Support" data-pt="Suporte">Support</a>
-      <button class="lang" id="lang" aria-label="Português">PT</button>
     </nav>
+    <div class="tools">
+      <a class="btn sm primary" href="https://github.com/ErickLimaGalli/ELG-Performance-Downloads/releases/latest" data-en="Get the app" data-pt="Baixar app">Get the app</a>
+      <button class="lang" id="lang" aria-label="Português">PT</button>
+    </div>
   </div>
 </header>
 
-<section class="hero">
+<section id="home" class="hero">
   <div class="wrap">
     <p class="kicker" data-en="Tools for flight simulation pilots" data-pt="Ferramentas para pilotos de simulador">Tools for flight simulation pilots</p>
     <h1 data-en="Know exactly where you'll stop." data-pt="Saiba exatamente onde você vai parar.">Know exactly where you'll stop.</h1>
@@ -49,6 +54,16 @@
   <p class="note" data-en="For flight simulation and training only. Figures are estimates and do not replace the aircraft flight manual or published AIP data." data-pt="Somente para simulação de voo e treinamento. Os valores são estimativas e não substituem o manual da aeronave nem os dados publicados no AIP.">For flight simulation and training only. Figures are estimates and do not replace the aircraft flight manual or published AIP data.</p>
 </section>
 
+<section id="download" class="wrap">
+  <h2 data-en="Download" data-pt="Download">Download</h2>
+  <div class="grid two">
+    <div class="card"><h3>Windows</h3><p data-en="Windows 10 or 11, 64-bit. Run the installer and sign in." data-pt="Windows 10 ou 11, 64 bits. Rode o instalador e entre na sua conta.">Windows 10 or 11, 64-bit. Run the installer and sign in.</p></div>
+    <div class="card"><h3>macOS</h3><p data-en="Apple Silicon and Intel Macs. Open the .dmg and drag the app to Applications." data-pt="Macs Apple Silicon e Intel. Abra o .dmg e arraste o app para Aplicativos.">Apple Silicon and Intel Macs. Open the .dmg and drag the app to Applications.</p></div>
+  </div>
+  <p class="sub" data-en="The app updates itself automatically when a new version comes out." data-pt="O app se atualiza sozinho quando sai uma versão nova.">The app updates itself automatically when a new version comes out.</p>
+  <p class="cta"><a class="btn primary" href="https://github.com/ErickLimaGalli/ELG-Performance-Downloads/releases/latest" data-en="Download the latest version" data-pt="Baixar a versão mais recente">Download the latest version</a></p>
+</section>
+
 <section id="pricing" class="wrap">
   <h2 data-en="Plans" data-pt="Planos">Plans</h2>
   <p class="sub" data-en="Create your account inside the app and choose a plan. Prices in Brazilian reais; customers outside Brazil pay the converted amount in their own currency." data-pt="Crie sua conta dentro do app e escolha um plano. Fora do Brasil, o valor é convertido para a sua moeda no pagamento.">Create your account inside the app and choose a plan. Prices in Brazilian reais; customers outside Brazil pay the converted amount in their own currency.</p>
@@ -57,7 +72,6 @@
     <div class="plan best"><h3 data-en="Yearly" data-pt="Anual">Yearly</h3><p class="price">R$ 30<span data-en=" / year" data-pt=" / ano"> / year</span></p><p data-en="Less than 3 months of the monthly plan." data-pt="Menos que 3 meses do plano mensal.">Less than 3 months of the monthly plan.</p></div>
     <div class="plan"><h3 data-en="Lifetime" data-pt="Vitalício">Lifetime</h3><p class="price">R$ 50<span data-en=" once" data-pt=" uma vez"> once</span></p><p data-en="Pay once, all future updates included." data-pt="Pague uma vez, com todas as atualizações futuras.">Pay once, all future updates included.</p></div>
   </div>
-  <p class="cta center"><a class="btn primary" href="https://github.com/ErickLimaGalli/ELG-Performance-Downloads/releases/latest" data-en="Download ELG Performance" data-pt="Baixar o ELG Performance">Download ELG Performance</a></p>
 </section>
 
 <section id="support" class="wrap">
@@ -73,5 +87,6 @@
   <p class="small" data-en="Not affiliated with Microsoft, Asobo Studio or SimBrief." data-pt="Sem vínculo com Microsoft, Asobo Studio ou SimBrief.">Not affiliated with Microsoft, Asobo Studio or SimBrief.</p>
 </footer>
 <script src="lang.js"></script>
+<script src="nav.js"></script>
 </body>
 </html>
