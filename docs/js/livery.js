@@ -18,7 +18,8 @@ function render(){if(!L){box.innerHTML=`<p class="sub">${esc(T('Livery not found
    <a class="report" href="mailto:elg.studios222@gmail.com?subject=${encodeURIComponent('Report livery '+L.id)}">${esc(T('Report a problem','Reportar um problema'))}</a></aside></div>
   ${L.description?`<section class="lvd-desc"><h2>${esc(T('Description','Descrição'))}</h2><p>${esc(L.description).replace(/\n/g,'<br>')}</p></section>`:''}`;
   box.querySelectorAll('.gal-th button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()})}
-if(!/^[0-9a-f-]{36}$/i.test(id)){L=null;render()}else
+if(!/^[0-9a-f-]{36}$/i.test(id)){L=null;render()}else{
+fetch('/liveries/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&j[id])location.replace(j[id])}).catch(()=>{});
 fetch(C.supabaseUrl+'/rest/v1/liveries?id=eq.'+id+'&status=eq.approved&select=*',{headers:{apikey:C.supabaseAnonKey,Authorization:'Bearer '+C.supabaseAnonKey}})
- .then(r=>r.ok?r.json():[]).then(j=>{L=(j&&j[0])||null;render()}).catch(()=>render());
+ .then(r=>r.ok?r.json():[]).then(j=>{L=(j&&j[0])||null;render()}).catch(()=>render());}
 document.addEventListener('elg:lang',render);})();

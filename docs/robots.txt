@@ -2,3 +2,4 @@ User-agent: *
 Disallow: /admin.html
 Disallow: /account.html
 Sitemap: https://elgstudios.com/sitemap.xml
+Sitemap: https://elgstudios.com/sitemap-liveries.xml
