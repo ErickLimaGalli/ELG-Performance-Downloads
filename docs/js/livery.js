@@ -14,7 +14,7 @@ function render(){if(!L){box.innerHTML=`<p class="sub">${esc(T('Livery not found
   <aside class="lvd-side"><h1>${esc(L.title)}</h1>
    <dl><dt>${esc(T('Simulator','Simulador'))}</dt><dd>${esc(SIM[L.sim]||L.sim)}</dd><dt>${esc(T('Aircraft','Aeronave'))}</dt><dd>${esc(L.aircraft)}</dd><dt>${esc(T('Author','Autor'))}</dt><dd>${esc(L.author)}</dd><dt>${esc(T('Published','Publicada em'))}</dt><dd>${esc(d)}</dd><dt data-dl-row="${esc(L.id)}" hidden>Downloads</dt><dd data-dl-count="${esc(L.id)}" data-dl-num hidden></dd></dl>
    <a class="btn primary big" data-dl="${esc(L.id)}" href="${esc(L.download_url)}" target="_blank" rel="nofollow noopener noreferrer">${esc(T('Download','Baixar'))} ↗</a>
-   <p class="ext">${esc(T('The file is hosted on the author’s link.','O arquivo fica no link do autor.'))}</p>
+   <p class="ext">${esc(/^https:\/\/github\.com\/ErickLimaGalli\/Liveries\//i.test(L.download_url)?T('The file is hosted by ELG Studios on GitHub.','O arquivo fica no GitHub da ELG Studios.'):T('The file is hosted on the author’s link.','O arquivo fica no link do autor.'))}</p>
    <a class="report" href="mailto:elg.studios222@gmail.com?subject=${encodeURIComponent('Report livery '+L.id)}">${esc(T('Report a problem','Reportar um problema'))}</a></aside></div>
   ${L.description?`<section class="lvd-desc"><h2>${esc(T('Description','Descrição'))}</h2><p>${esc(L.description).replace(/\n/g,'<br>')}</p></section>`:''}`;
   box.querySelectorAll('.gal-th button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});if(window.ELG_DL)ELG_DL.paint()}

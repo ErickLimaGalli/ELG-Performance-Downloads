@@ -55,6 +55,9 @@ def build(rows):
         meta = f"{r['title']}: free {r['aircraft']} livery for {siml} by {r['author']}. " + desc
         meta = meta[:157] + "…" if len(meta) > 160 else meta
         imgs = [pub(p) for p in r["images"]]
+        ours = r["download_url"].lower().startswith("https://github.com/ericklimagalli/liveries/")
+        host_en = "The file is hosted by ELG Studios on GitHub." if ours else "The file is hosted on the author’s link."
+        host_pt = "O arquivo fica no GitHub da ELG Studios." if ours else "O arquivo fica no link do autor."
         ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": r["title"], "description": meta,
               "image": imgs, "author": {"@type": "Person", "name": r["author"]}, "datePublished": d.date().isoformat(),
               "url": page, "isAccessibleForFree": True, "about": f"{r['aircraft']} livery for {siml}",
@@ -81,7 +84,7 @@ def build(rows):
                 f'<dt data-en="Published" data-pt="Publicada em">Published</dt><dd data-en="{e(d_en)}" data-pt="{e(d_pt)}">{e(d_en)}</dd>'
                 f'<dt data-dl-row="{e(r["id"])}" hidden>Downloads</dt><dd data-dl-count="{e(r["id"])}" data-dl-num hidden></dd></dl>'
                 f'<a class="btn primary big" data-dl="{e(r["id"])}" href="{e(r["download_url"])}" target="_blank" rel="nofollow noopener noreferrer" data-en="Download ↗" data-pt="Baixar ↗">Download ↗</a>'
-                f'<p class="ext" data-en="The file is hosted on the author’s link." data-pt="O arquivo fica no link do autor.">The file is hosted on the author’s link.</p>'
+                f'<p class="ext" data-en="{host_en}" data-pt="{host_pt}">{host_en}</p>'
                 f'<a class="report" href="mailto:elg.studios222@gmail.com?subject={urllib.request.quote("Report livery " + r["id"])}" data-en="Report a problem" data-pt="Reportar um problema">Report a problem</a></aside></div>'
                 + (f'<section class="lvd-desc"><h2 data-en="Description" data-pt="Descrição">Description</h2><p>{e(r["description"]).replace(chr(10), "<br>")}</p></section>' if r.get("description") else "")
                 + '</div>')
