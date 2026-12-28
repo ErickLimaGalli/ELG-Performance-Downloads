@@ -56,7 +56,11 @@ const simName=k=>(SIMS.find(x=>x[0]===k)||[k,k])[1];
 const pub=path=>C.supabaseUrl+'/storage/v1/object/public/livery-images/'+path.split('/').map(encodeURIComponent).join('/');
 const stLabel=s=>s==='approved'?T('Published','Publicada'):s==='rejected'?T('Not approved','Não aprovada'):T('Under review','Em revisão');
 let mine=[];
-async function loadMine(){const r=await sb.from('liveries').select('id,title,sim,aircraft,status,review_note,images,created_at').eq('user_id',user.id).order('created_at',{ascending:false});mine=r.data||[]}
+async function loadMine(){const r=await sb.from('liveries').select('id,title,sim,aircraft,status,review_note,images,created_at').eq('user_id',user.id).order('created_at',{ascending:false});mine=r.data||[];
+  // Read apart so the list still loads if the counter is unavailable.
+  const d=await sb.from('liveries').select('id,downloads').eq('user_id',user.id);const n={};(d.data||[]).forEach(x=>{n[x.id]=x.downloads});mine.forEach(l=>{l.downloads=n[l.id]})}
+const dls=n=>Number(n).toLocaleString(T('en-US','pt-BR'))+(n===1?' download':' downloads');
+const dlTotal=()=>{const p=mine.filter(l=>l.status==='approved'&&l.downloads!=null);return p.length?`<p class="sub dlc">${esc(T('Total on your published liveries: ','Total nas suas liveries publicadas: '))}<b>${esc(dls(p.reduce((a,l)=>a+l.downloads,0)))}</b></p>`:''};
 function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/jpeg',.82)};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
 function profile(){const name=(user.user_metadata&&user.user_metadata.name)||'';
   view(()=>head(T('My account','Minha conta'),esc(user.email||''))+`
@@ -73,7 +77,7 @@ function profile(){const name=(user.user_metadata&&user.user_metadata.name)||'';
    <label class="show"><input type="checkbox" id="lok"> ${esc(T('I made this livery or have permission to share it, and I accept the Terms.','Fiz esta livery ou tenho permissão para compartilhá-la, e aceito os Termos.'))}</label>
    <button class="btn primary" id="lsend">${esc(T('Send for review','Enviar para revisão'))}</button>
   </div>
-  <div class="mine"><h3>${esc(T('My liveries','Minhas liveries'))}</h3>${mine.length?mine.map(l=>`<div class="row"><img src="${esc(pub(l.images[0]||''))}" alt=""><div><b>${esc(l.title)}</b><small>${esc(simName(l.sim))} · ${esc(l.aircraft)}</small>${l.status==='rejected'&&l.review_note?`<small class="note">${esc(l.review_note)}</small>`:''}</div><span class="st ${esc(l.status)}">${esc(stLabel(l.status))}</span><a href="#" class="del" data-id="${esc(l.id)}">${esc(T('Delete','Excluir'))}</a></div>`).join(''):`<p class="sub">${esc(T('Nothing sent yet.','Nada enviado ainda.'))}</p>`}</div>
+  <div class="mine"><h3>${esc(T('My liveries','Minhas liveries'))}</h3>${dlTotal()}${mine.length?mine.map(l=>`<div class="row"><img src="${esc(pub(l.images[0]||''))}" alt=""><div><b>${esc(l.title)}</b><small>${esc(simName(l.sim))} · ${esc(l.aircraft)}</small>${l.status==='approved'&&l.downloads!=null?`<small class="dlc">${esc(dls(l.downloads))}</small>`:''}${l.status==='rejected'&&l.review_note?`<small class="note">${esc(l.review_note)}</small>`:''}</div><span class="st ${esc(l.status)}">${esc(stLabel(l.status))}</span><a href="#" class="del" data-id="${esc(l.id)}">${esc(T('Delete','Excluir'))}</a></div>`).join(''):`<p class="sub">${esc(T('Nothing sent yet.','Nada enviado ainda.'))}</p>`}</div>
   <div class="links"><a href="#" id="aout">${esc(T('Sign out','Sair'))}</a></div>`+foot);
   wire=()=>{$('asave').onclick=async()=>{const n=val('an').trim();busy(true);const r=await sb.auth.updateUser({data:{name:n}});busy(false);if(r.error)return msg(err(r.error));user=r.data.user;msg(T('Saved.','Salvo.'),true)};
     $('lsend').onclick=send;

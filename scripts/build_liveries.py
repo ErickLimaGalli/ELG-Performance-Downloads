@@ -78,8 +78,9 @@ def build(rows):
                 f'<dt data-en="Simulator" data-pt="Simulador">Simulator</dt><dd>{e(siml)}</dd>'
                 f'<dt data-en="Aircraft" data-pt="Aeronave">Aircraft</dt><dd>{e(r["aircraft"])}</dd>'
                 f'<dt data-en="Author" data-pt="Autor">Author</dt><dd>{e(r["author"])}</dd>'
-                f'<dt data-en="Published" data-pt="Publicada em">Published</dt><dd data-en="{e(d_en)}" data-pt="{e(d_pt)}">{e(d_en)}</dd></dl>'
-                f'<a class="btn primary big" href="{e(r["download_url"])}" target="_blank" rel="nofollow noopener noreferrer" data-en="Download ↗" data-pt="Baixar ↗">Download ↗</a>'
+                f'<dt data-en="Published" data-pt="Publicada em">Published</dt><dd data-en="{e(d_en)}" data-pt="{e(d_pt)}">{e(d_en)}</dd>'
+                f'<dt data-dl-row="{e(r["id"])}" hidden>Downloads</dt><dd data-dl-count="{e(r["id"])}" data-dl-num hidden></dd></dl>'
+                f'<a class="btn primary big" data-dl="{e(r["id"])}" href="{e(r["download_url"])}" target="_blank" rel="nofollow noopener noreferrer" data-en="Download ↗" data-pt="Baixar ↗">Download ↗</a>'
                 f'<p class="ext" data-en="The file is hosted on the author’s link." data-pt="O arquivo fica no link do autor.">The file is hosted on the author’s link.</p>'
                 f'<a class="report" href="mailto:elg.studios222@gmail.com?subject={urllib.request.quote("Report livery " + r["id"])}" data-en="Report a problem" data-pt="Reportar um problema">Report a problem</a></aside></div>'
                 + (f'<section class="lvd-desc"><h2 data-en="Description" data-pt="Descrição">Description</h2><p>{e(r["description"]).replace(chr(10), "<br>")}</p></section>' if r.get("description") else "")
@@ -89,7 +90,7 @@ def build(rows):
                "var m=document.querySelector('.gal-main');m.href=b.dataset.src;m.querySelector('img').src=b.dataset.src}})</script>")
         out = re.sub(r"<title>.*?</title>\s*<meta name=\"description\"[^>]*>\s*<meta property=\"og:type\".*?\n<meta name=\"twitter:card\"[^>]*>\n", lambda m: head, tpl, count=1, flags=re.S)
         out = re.sub(r'<div id="lvd"[^>]*>.*?</div>', lambda m: body, out, count=1, flags=re.S)
-        out = re.sub(r'<script src="js/livery.js[^"]*"></script>', lambda m: gal, out)
+        out = re.sub(r'<script src="js/livery.js[^"]*"></script>', lambda m: f"<script>window.ELG_DL&&ELG_DL.load('&id=eq.{r['id']}')</script>\n" + gal, out)
         out = out.replace('<a href="liveries.html" class="on" aria-current="page"', '<a href="liveries.html" class="on"')
         assert "<base href" in out and 'id="lvs"' in out, "livery.html template changed"
         with open(os.path.join(OUT, s + ".html"), "w", encoding="utf-8") as f:
